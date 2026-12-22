@@ -87,6 +87,13 @@ html:not([data-mode=dark]) [data-art=heart] { --tint:#dbf3ea; color:#007962 }
 html:not([data-mode=dark]) [data-art=chat] { --tint:#eceafd; color:#6254ae }
 html:not([data-mode=dark]) [data-art=weather] { --tint:#e2efff; color:#246ba5 }
 html:not([data-mode=dark]) [data-art=food] { --tint:#e8f2d8; color:#516c2c }
+.more-project { display:flex; align-items:baseline; gap:.35rem 1rem; flex-wrap:wrap; margin-top:1.2rem; padding:1rem 0; border-bottom:1px solid var(--line) }
+.more-project strong { font:700 1.2rem var(--display); color:var(--accent) }
+.more-project span:last-child { margin-left:auto }
+.training { grid-column:1/-1 }
+.training .skill-list { display:grid }
+.training .skill-list li { padding:0; background:none }
+.paper-summary,.study>p { max-width:72ch }
 /* Profile and writing */
 .two-column,.timeline-item,.detail-meta { display:grid; grid-template-columns:1.4fr 1fr; gap:2rem }
 .bio-copy p:last-child,.section-content,.study>p,.publication p,.page-intro p:not(.eyebrow) { margin-top:.8rem }
@@ -102,7 +109,7 @@ dt { font-weight:bold }
 .timeline-period { display:block; margin-top:.5rem }
 .achievement-list { padding:0; list-style:none }
 .achievement-list li { padding:1rem 0 }
-.publication details,.prints,.entry p { margin-top:1rem }
+.paper-summary,.prints,.entry p { margin-top:1rem }
 .entry p { white-space:pre-line }
 .entry img,.prints img,.project-gallery img { display:block; max-width:100%; max-height:65vh; border-radius:8px }
 .prints img { width:100%; aspect-ratio:4/3; object-fit:cover }
@@ -165,6 +172,9 @@ dt { font-weight:bold }
   .site-footer { font-size:.9rem }
   .site-footer>span { width:100% }
   .dubai-clock { display:none }
+}
+@media(max-width:520px) {
+  .primary-nav:has(a:nth-child(6)) { display:grid; grid-template-columns:repeat(3,1fr); justify-items:center; font-size:.93rem }
 }
 @media(max-width:375px) {
   .project-grid { grid-template-columns:1fr }

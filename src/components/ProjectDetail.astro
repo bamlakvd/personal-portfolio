@@ -20,10 +20,10 @@ const { project, profile, settings, draftMode = false } = Astro.props;
     {[
       ['Motivation', project.motivation],
       ['How it works', project.architecture],
-      ['My contribution', project.details],
-      ['Challenges and solutions', project.challenges],
-      ['Results and evaluation', project.results],
-      ['Lessons learned', project.lessons],
+      ['Project notes', project.architecture ? [] : project.details],
+      ['What can go wrong?', project.challenges],
+      ['How it turned out', project.results],
+      ['What I learned', project.lessons],
     ].map(([heading, value]) => value?.length > 0 && (
       <section class="study">
         <h2>{heading}</h2>

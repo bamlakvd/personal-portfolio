@@ -1,8 +1,10 @@
 ---
+import { stegaClean } from '@sanity/client/stega';
 import ProjectBanner from './ProjectBanner.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
 
 const { profile, settings, projects, skills, experience, achievements, draftMode = false } = Astro.props;
+const moreProjects = projects.filter((project) => !project.featured);
 const featuredProjects = projects.filter((project) => project.featured);
 ---
 <SiteLayout profile={profile} settings={settings} draftMode={draftMode}>
@@ -41,6 +43,11 @@ const featuredProjects = projects.filter((project) => project.featured);
         </article>
       ))}
     </div>
+    {moreProjects.map(project => (
+      <a class="more-project" href={`${draftMode ? "/preview/projects" : "/projects"}/${project.slug}/`}>
+        <strong>{project.name}</strong> <span>{project.title}</span><span aria-hidden="true">↗</span>
+      </a>
+    ))}
   </section>
 
   <section class="section" id="about" aria-labelledby="about-title">
@@ -63,7 +70,7 @@ const featuredProjects = projects.filter((project) => project.featured);
     <h2 id="skills-title">Skills</h2>
     <div class="skill-groups section-content">
       {skills.map((group) => (
-        <section class="skill-group" aria-label={group.group}>
+        <section class:list={['skill-group', { training: stegaClean(group.group) === 'Courses and training' }]} aria-label={group.group}>
           <h3>{group.group}</h3>
           <ul class="skill-list">{group.items.map((skill) => <li>{skill}</li>)}</ul>
         </section>
@@ -96,8 +103,8 @@ const featuredProjects = projects.filter((project) => project.featured);
               ? <a href={paper.url} target="_blank" rel="noopener noreferrer">{paper.title} <span aria-hidden="true">↗</span></a>
               : paper.title}</h3>
             {paper.authors && <p>{paper.authors}</p>}
-            {(paper.venue || paper.year) && <p class="timeline-period">{paper.venue}{paper.venue && paper.year ? ' · ' : ''}{paper.year}</p>}
-            {paper.abstract && <details><summary>Abstract</summary><p>{paper.abstract}</p></details>}
+            {(paper.venue || paper.year) && <p class="timeline-period">{paper.venue}{paper.venue && paper.year ? ' ' : ''}{paper.year}</p>}
+            {paper.abstract && <p class="paper-summary">{paper.abstract}</p>}
           </article>
         ))}
       </div>

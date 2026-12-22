@@ -17,7 +17,7 @@ export const PROJECTS_QUERY = `*[_type == "project" && defined(slug.current)] | 
   name, title, order, year, category, summary, "details": details[].text, technologies, featured,
   liveUrl, repositoryUrl, seoTitle, seoDescription,
   motivation, architecture, challenges, results, lessons, demo, publication,
-  "coverImage": coverImage.asset->url,
+  useCoverOnCard, "coverImage": coverImage.asset->url,
   "coverAlt": coverImage.alt, "coverHotspot": coverImage.hotspot,
   "gallery": gallery[]{"url": asset->url, alt}
 }`;
@@ -27,7 +27,7 @@ export const PROJECT_QUERY = `*[_type == "project" && slug.current == $slug][0]{
   name, title, order, year, category, summary, "details": details[].text, technologies, featured,
   liveUrl, repositoryUrl, seoTitle, seoDescription,
   motivation, architecture, challenges, results, lessons, demo, publication,
-  "coverImage": coverImage.asset->url,
+  useCoverOnCard, "coverImage": coverImage.asset->url,
   "coverAlt": coverImage.alt, "coverHotspot": coverImage.hotspot,
   "gallery": gallery[]{"url": asset->url, alt}
 }`;

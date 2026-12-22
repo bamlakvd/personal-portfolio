@@ -105,7 +105,8 @@ export const project = defineType({
     defineField({ name: 'details', type: 'array', title: 'Project details', of: [{ type: 'object', name: 'projectDetail', fields: [defineField({ name: 'text', type: 'text', title: 'Detail', rows: 3, validation: (rule) => rule.required() })] }] }),
     defineField({ name: 'technologies', type: 'array', title: 'Technologies', of: [{ type: 'string' }] }),
     defineField({ name: 'featured', type: 'boolean', title: 'Feature on homepage', initialValue: false }),
-    defineField({ name: 'coverImage', title: 'Cover image', description: 'Upload a photo or screenshot for the homepage, archive and project page. Set the hotspot to keep the important part visible in thumbnails. Leave empty for a folder icon.', ...photoField }),
+    defineField({ name: 'useCoverOnCard', type: 'boolean', title: 'Use cover on homepage instead of illustration', initialValue: false, description: 'The archive and project page always show the cover. Projects without an illustration use the cover automatically.' }),
+    defineField({ name: 'coverImage', title: 'Cover image', description: 'Upload a photo or screenshot for this project. Set the hotspot to keep the important part visible in thumbnails. Leave empty for a folder icon.', ...photoField }),
     defineField({ name: 'gallery', title: 'Additional images', type: 'array', of: [{ ...photoField }] }),
     defineField({ name: 'liveUrl', type: 'url', title: 'Live project URL', validation: (rule) => rule.uri({ scheme: ['http', 'https'] }) }),
     defineField({ name: 'repositoryUrl', type: 'url', title: 'Repository URL', validation: (rule) => rule.uri({ scheme: ['https'] }) }),
@@ -121,12 +122,12 @@ export const siteSettings = defineType({
   type: 'document',
   fields: [
     defineField({ name: 'theme', type: 'string', title: 'Color theme', initialValue: 'vintage-navy', options: { list: [
-      { title: 'Vintage navy and paper', value: 'vintage-navy' },
-      { title: 'Olive paper', value: 'olive-paper' },
+      { title: 'Signal teal', value: 'vintage-navy' },
+      { title: 'Olive', value: 'olive-paper' },
       { title: 'Ink and cream', value: 'ink-cream' },
     ], layout: 'radio' } }),
     defineField({ name: 'font', type: 'string', title: 'Typography', initialValue: 'notebook', options: { list: [
-      { title: 'Notebook', value: 'notebook' },
+      { title: 'Space Grotesk and Source Sans', value: 'notebook' },
       { title: 'Times New Roman', value: 'classic-times' },
       { title: 'Georgia', value: 'georgia' },
       { title: 'Palatino', value: 'palatino' },

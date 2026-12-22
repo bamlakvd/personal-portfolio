@@ -1,12 +1,9 @@
 ---
-import '@fontsource/bitter/latin-700.css';
 import '@fontsource/source-sans-3/latin-400.css';
 import '@fontsource/source-sans-3/latin-700.css';
-import '@fontsource/lora/latin-700.css';
-import '@fontsource/lora/latin-400-italic.css';
 import '@fontsource/courier-prime/latin-400.css';
 import '@fontsource/courier-prime/latin-700.css';
-import '@fontsource/caveat/latin-500.css';
+import '@fontsource/space-grotesk/latin-700.css';
 import '../styles/global.css';
 import { stegaClean } from '@sanity/client/stega';
 import { VisualEditing } from '@sanity/astro/visual-editing';
@@ -17,12 +14,10 @@ const { profile = defaultProfile, settings = {}, title, description, draftMode =
 const pageTitle = stegaClean(title || settings.seoTitle || `${profile.name} — Portfolio`);
 const pageDescription = stegaClean(description || settings.seoDescription || 'Projects, notes, and work by Beamlak Tesfaye.');
 const canonicalUrl = settings.canonicalUrl ? stegaClean(settings.canonicalUrl) : undefined;
+const base = draftMode ? '/preview/' : '/';
 const theme = stegaClean(settings.theme || 'vintage-navy');
-// The original default in existing Sanity documents was times-new-roman.
-const preference = stegaClean(settings.font || 'notebook');
-const font = preference === 'times-new-roman' ? 'notebook' : preference;
-const themeColor = theme === 'olive-paper' ? '#555b42' : theme === 'ink-cream' ? '#29271f' : '#283346';
-const currentPath = Astro.url.pathname;
+const font = stegaClean(settings.font || 'notebook');
+const themeColor = '#0c171b';
 ---
 <!doctype html>
 <html lang="en">
@@ -45,65 +40,47 @@ const currentPath = Astro.url.pathname;
     <div class="window">
       <header class="bar">
         <a class="wordmark" href={draftMode ? '/preview/' : '/'} aria-label={`${profile.name} home`}>
-          <svg width="33" height="29" viewBox="0 0 32 28" fill="#f8edce" stroke="#211e13" stroke-width="1.3" aria-hidden="true">
-            <path d="M4 2h24v19H4zM2 21h28l1 5H1z"/><path fill="#29342c" d="M7 5h18v12H7z"/>
-            <path stroke="#f8edce" d="m10 8 3 3-3 3m5 0h6"/><path d="M5 23h11m8 0h3"/>
-          </svg>
+          <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 16h7V5h8v22h8V16h7"/></svg>
           <span>beamlak.dev</span>
         </a>
+        <nav class="primary-nav" aria-label="Main navigation">
+          <a href={base + '#projects'}>Projects</a>
+          <a href={base + '#about'}>About</a>
+          <a href={base + '#experience'}>Experience</a>
+          <a href={base + '#contact'}>Contact</a>
+        </nav>
         <div class="modes" role="group" aria-label="Color mode">
           <button data-choice="light" aria-label="Light mode" title="Light mode"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
           <button data-choice="dark" aria-label="Dark mode" title="Dark mode"><svg viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg></button>
         </div>
       </header>
-      <div class="site-frame">
-      <aside class="sidebar" aria-label="Site navigation and contact links">
-        <div class="sidebar-heading">Navigation</div>
-        <nav class="primary-nav" aria-label="Main navigation">
-          <a href={draftMode ? '/preview/' : '/'} aria-current={currentPath === '/' || currentPath === '/preview' || currentPath === '/preview/' ? 'page' : undefined}>Home</a>
-          <a href={draftMode ? '/preview/#about' : '/#about'}>About</a>
-          <a href={draftMode ? '/preview/projects/' : '/projects/'} aria-current={currentPath.includes('/projects') ? 'page' : undefined}>Projects</a>
-          <a href={draftMode ? '/preview/#experience' : '/#experience'}>Experience</a>
-          {profile.publications?.length > 0 && <a href={draftMode ? '/preview/#publications' : '/#publications'}>Publications</a>}
-          {profile.journal?.length > 0 && <a href={draftMode ? '/preview/#journal' : '/#journal'}>Journal</a>}
-          {profile.photography?.length > 0 && <a href={draftMode ? '/preview/#photography' : '/#photography'}>Photography</a>}
-          <a href={draftMode ? '/preview/#contact' : '/#contact'}>Contact</a>
-        </nav>
-        <div class="sidebar-heading online-heading">Find me online</div>
-        <nav class="social-nav" aria-label="Contact and social links">
-          {profile.linkedin && <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>}
-          {profile.github && <a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>}
-          {profile.email && <a href={`mailto:${profile.email}`}>Email <span aria-hidden="true">↗</span></a>}
-        </nav>
-        {profile.cvUrl && <a class="download" href={profile.cvUrl.startsWith('https://cdn.sanity.io/') ? profile.cvUrl + '?dl=' : profile.cvUrl} download>Download CV ↓</a>}
-        <p class="sidebar-note">{profile.role}<br />{profile.location}</p>
-        <button class="jump" type="button" aria-label="Jump over the cactus" title="Jump over the cactus">
+      <main id="main" class="main-content">
+        <slot />
+        <footer class="site-footer">
+          <span>© {new Date().getFullYear()} {profile.name}</span>
+                  <button class="jump" type="button" aria-label="Jump over the cactus" title="Jump over the cactus">
         <svg class="trail" viewBox="0 0 150 54" fill="currentColor" aria-hidden="true" shape-rendering="crispEdges">
           <path d="M1 46h148v1H1zM8 50h5v1H8zm44 1h7v1h-7zm55-2h4v1h-4z"/><path class="runner" d="M12 20l6 6h6v-4h5v-4h5V5h3V2h17v3h3v10H42v3h10v2H41v6h5v5h-2v-3h-4v6h-4v9h4v2h-7v-8h-6v3h-3v3h4v2h-7v-9l-9-9zM39 6v3h3V6z" fill-rule="evenodd"/>
           <path class="cacti" d="M85 46V28h4v10h4v-5h3v8h-7v5h-4v-7h-6v-7h3v4h3zM130 46v-9h3v4h3v-3h2v5h-5v3z"/>
         </svg>
         </button>
         <time class="dubai-clock" aria-label="Time in Dubai"></time>
-      </aside>
-      <main id="main" class="main-content">
-        <slot />
-        <footer class="site-footer">
-          <span>© {new Date().getFullYear()} {profile.name}</span>
+          {profile.cvUrl && <a href={profile.cvUrl.startsWith('https://cdn.sanity.io/') ? profile.cvUrl + '?dl=' : profile.cvUrl} download>Download CV ↓</a>}
           <a href="#main">Back to top ↑</a>
         </footer>
       </main>
       {draftMode && <VisualEditing enabled={draftMode} />}
       {draftMode && <DisableDraftMode />}
     </div>
-    </div>
     <script>
       const root = document.documentElement;
       const buttons = document.querySelectorAll<HTMLButtonElement>('[data-choice]');
       function showMode(mode: string) {
         root.dataset.mode = mode;
+        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', mode === 'dark' ? '#0c171b' : '#f8fbfa');
         buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.choice === mode)));
       }
-      showMode(root.dataset.mode!);
+      showMode(root.dataset.mode === 'light' ? 'light' : 'dark');
       buttons.forEach(button => button.addEventListener('click', () => {
         const mode = button.dataset.choice!;
         showMode(mode);
@@ -113,7 +90,7 @@ const currentPath = Astro.url.pathname;
         const current = location.pathname.replace(/\/$/, '') + location.hash;
         document.querySelectorAll<HTMLAnchorElement>('.primary-nav a').forEach(link => {
           const path = link.pathname.replace(/\/$/, '') + link.hash;
-          if (current === path || (path.endsWith('/projects') && current.startsWith(path + '/'))) {
+          if (current === path || (link.hash === '#projects' && location.pathname.includes('/projects'))) {
             link.setAttribute('aria-current', link.hash ? 'location' : 'page');
           } else link.removeAttribute('aria-current');
         });
@@ -139,6 +116,7 @@ const currentPath = Astro.url.pathname;
       tick();
       setInterval(tick, 15000);
       markSection();
+      addEventListener('portfoliochange', markSection);
       addEventListener('hashchange', markSection);
     </script>
   </body>

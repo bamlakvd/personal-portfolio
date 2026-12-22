@@ -1,0 +1,21 @@
+---
+import ProjectImage from './ProjectImage.astro';
+
+const { project } = Astro.props;
+const illustrations: Record<string, string> = {
+  'heart-disease-prediction': 'heart',
+  'dental-assist': 'chat',
+  'weather-web-application': 'weather',
+  'eco-eat': 'food',
+};
+const illustration = !project.useCoverOnCard && illustrations[project.slug];
+---
+{illustration ? (
+  <svg class="illustration" data-art={illustration} viewBox="0 0 280 100" aria-hidden="true"
+       fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    {illustration === 'heart' && <g><path d="M0 50H280M0 26H280M0 74H280M64 0v100M114 0v100M164 0v100M214 0v100" opacity=".17" stroke-width="1"/><path d="M6 56h50q6-17 14 0h27l9 11 11-48 13 65 11-35 7 7h19q11-24 23 0h68"/><circle cx="258" cy="56" r="4" fill="currentColor"/></g>}
+    {illustration === 'chat' && <g><rect x="36" y="35" width="62" height="30" rx="6"/><path d="M98 50h26m9-9v-8q0-12 12-12h34m-46 38v8q0 12 12 12h34M124 50l9-9 9 9-9 9Z"/><rect x="179" y="9" width="62" height="24" rx="4"/><rect x="179" y="67" width="62" height="24" rx="4"/><path d="M192 21h31m-31 58h25M54 50h1m11 0h1m11 0h1" stroke-width="3"/></g>}
+    {illustration === 'weather' && <g><circle cx="118" cy="44" r="21"/><path d="M118 6v9m-38 29h9m-1-27 8 8m44-3 6-7m-6 61h-39m-16 0h-33m31-15H36m167 15h24m-13-17h42"/><path fill="var(--tint)" d="M125 76a14 14 0 0 1 0-28 25 25 0 0 1 49 1 14 14 0 1 1 4 27Z"/></g>}
+    {illustration === 'food' && <g><path d="M10 78h259M46 67h27V48H46zM84 67h27V32H84zM121 67h27V14h-27z" opacity=".6"/><path d="M165 76q4-28 30-42m-27 30q-12-37 46-47 0 51-46 47Zm29-3 14 6m-30-20v-9m11-1 8-1M37 29l24-15 21 4 21-12"/></g>}
+  </svg>
+) : <ProjectImage project={project} />}

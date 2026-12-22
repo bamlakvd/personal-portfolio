@@ -22,11 +22,21 @@ const featuredProjects = projects.filter((project) => project.featured);
     {profile.photo && <div class="portrait"><figure class="hero-photo-wrap">
       <img class="hero-photo" src={profile.photo} alt={profile.photoAlt || `Portrait of ${profile.name}`} width="800" height="800" fetchpriority="high" />
       <figcaption class="photo-caption">{profile.role} · {profile.location}</figcaption>
-    </figure></div>}
+    </figure>
+      <svg class="margin-sketch" viewBox="0 0 144 94" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M126 14c-7 13-17 18-28 17-14-1-9-17 1-10 11 8-10 23-29 25-16 2-39-2-57-13m9-2-12 1 6 11"/>
+        <text x="18" y="71">that's me!</text>
+        <path d="M22 78q32-7 74-4m-23 5 22-2"/>
+      </svg>
+    </div>}
   </section>
 
   <section class="section" aria-labelledby="featured-title">
     <div class="section-heading-row">
+      <svg class="resistor" viewBox="0 0 155 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M6 17l35-1 6-11 10 22L67 5l10 22L87 5l10 22 10-21 6 10 35 1"/>
+        <circle cx="4" cy="17" r="3"/><circle cx="151" cy="17" r="3"/>
+      </svg>
       <h2 id="featured-title"><span class="section-bar">Selected projects</span></h2>
       <a class="archive-link" href={draftMode ? '/preview/projects/' : '/projects/'}>View archive →</a>
     </div>

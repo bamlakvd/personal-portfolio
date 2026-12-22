@@ -1,4 +1,12 @@
 ---
+import '@fontsource/bitter/latin-700.css';
+import '@fontsource/source-sans-3/latin-400.css';
+import '@fontsource/source-sans-3/latin-700.css';
+import '@fontsource/lora/latin-700.css';
+import '@fontsource/lora/latin-400-italic.css';
+import '@fontsource/courier-prime/latin-400.css';
+import '@fontsource/courier-prime/latin-700.css';
+import '@fontsource/caveat/latin-500.css';
 import '../styles/global.css';
 import { stegaClean } from '@sanity/client/stega';
 import { VisualEditing } from '@sanity/astro/visual-editing';
@@ -10,7 +18,9 @@ const pageTitle = stegaClean(title || settings.seoTitle || `${profile.name} — 
 const pageDescription = stegaClean(description || settings.seoDescription || 'Projects, notes, and work by Beamlak Tesfaye.');
 const canonicalUrl = settings.canonicalUrl ? stegaClean(settings.canonicalUrl) : undefined;
 const theme = stegaClean(settings.theme || 'vintage-navy');
-const font = stegaClean(settings.font || 'times-new-roman');
+// The original default in existing Sanity documents was times-new-roman.
+const preference = stegaClean(settings.font || 'notebook');
+const font = preference === 'times-new-roman' ? 'notebook' : preference;
 const themeColor = theme === 'olive-paper' ? '#555b42' : theme === 'ink-cream' ? '#29271f' : '#283346';
 const currentPath = Astro.url.pathname;
 ---

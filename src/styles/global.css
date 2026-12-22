@@ -188,7 +188,7 @@ body[data-font='palatino'] { font-family: Palatino, 'Palatino Linotype', 'Book A
 .project-gallery img { width: 100%; border: 1px solid var(--line); }
 .project-links { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1rem; }
 
-body[data-font='times-new-roman'] { font-family: 'Times New Roman', Times, serif; }
+body[data-font='classic-times'] { font-family: 'Times New Roman', Times, serif; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.01ms !important; }
@@ -240,3 +240,38 @@ body[data-font='times-new-roman'] { font-family: 'Times New Roman', Times, serif
   .primary-nav a { padding:.25rem .18rem; font-size:clamp(.84rem,3.9vw,1.05rem); flex-direction:column; gap:.2rem }
   .wordmark { font-size:1.2rem }
 }
+
+/* Notebook typography, self-hosted through Fontsource. */
+body[data-font='notebook'] {
+  font-family: 'Source Sans 3', system-ui, sans-serif;
+  --display: 'Bitter', Georgia, serif;
+  --chapter: 'Lora', Georgia, serif;
+  --typewriter: 'Courier Prime', monospace;
+  --pen: 'Caveat', cursive;
+}
+[data-font='notebook'] :is(.bar,h1) { font-family:var(--display); font-weight:700 }
+[data-font='notebook'] :is(h2,h3,.sidebar-heading,.section-bar) { font-family:var(--chapter); font-weight:700 }
+[data-font='notebook'] .section-bar { font-size:.77em }
+[data-font='notebook'] .hero h1 { font-size:6.35cqw; letter-spacing:-.045em }
+[data-font='notebook'] .hero-role { font:italic clamp(1.1rem,2.38cqw,1.72rem)/1.25 var(--chapter) }
+[data-font='notebook'] .hero-intro { font-size:clamp(1.07rem,1.88cqw,1.3rem) }
+[data-font='notebook'] :is(.primary-nav,.social-nav,.download,.dubai-clock,.project-index,.meta-label,.eyebrow,.section-kicker,.project-category) { font-family:var(--typewriter) }
+[data-font='notebook'] :is(.primary-nav,.social-nav,.download) { font-size:.94rem }
+[data-font='notebook'] :is(.photo-caption,.prints figcaption,.project-card-top span:last-child) {
+  font:500 clamp(1.2rem,2.1cqw,1.5rem)/1.07 var(--pen);
+}
+[data-font='notebook'] .project-card-top span:last-child { transform:rotate(-5deg); color:var(--focus) }
+.project-card-top { margin-bottom:.4rem }
+.project-image:not(.detail-image) img { object-fit:contain }
+.section-bar { clip-path:polygon(0 3%,19% 1%,38% 3%,73% 0,100% 2%,99.4% 20%,100% 44%,99.6% 65%,100% 98%,69% 100%,41% 97%,14% 100%,0 97%,.5% 68%,0 46%,.4% 25%) }
+.margin-sketch { position:absolute; width:30%; right:1%; bottom:0; color:var(--focus); pointer-events:none; transform:rotate(-6deg) }
+.margin-sketch text { font:500 22px 'Caveat',cursive; stroke:none; fill:currentColor }
+.jump:focus-visible { outline-offset:0 }
+@media(max-width:600px) {
+  [data-font='notebook'] .hero h1 { font-size:11.5cqw }
+  [data-font='notebook'] .primary-nav a { font-size:clamp(.76rem,3.3vw,.95rem) }
+  .project-card-top { margin-bottom:.1rem }
+}
+.resistor { order:1; align-self:center; width:clamp(64px,12%,132px); margin-right:auto; color:var(--muted); transform:rotate(-3deg) }
+.section-heading-row .archive-link { order:2 }
+@media(max-width:750px) { .resistor { display:none } }

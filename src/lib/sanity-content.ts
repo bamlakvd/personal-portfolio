@@ -17,7 +17,7 @@ function safeHttpUrl(value?: string): string | undefined {
 
 const defaultSettings = {
   theme: 'vintage-navy',
-  font: 'times-new-roman',
+  font: 'notebook',
   seoTitle: `${starterProfile.name} — Portfolio`,
   seoDescription: 'Projects, notes, and work by Beamlak Tesfaye, Computer Engineering student at the University of Dubai.',
   canonicalUrl: '',

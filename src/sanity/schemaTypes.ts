@@ -125,8 +125,9 @@ export const siteSettings = defineType({
       { title: 'Olive paper', value: 'olive-paper' },
       { title: 'Ink and cream', value: 'ink-cream' },
     ], layout: 'radio' } }),
-    defineField({ name: 'font', type: 'string', title: 'Serif font', initialValue: 'times-new-roman', options: { list: [
-      { title: 'Times New Roman', value: 'times-new-roman' },
+    defineField({ name: 'font', type: 'string', title: 'Typography', initialValue: 'notebook', options: { list: [
+      { title: 'Notebook', value: 'notebook' },
+      { title: 'Times New Roman', value: 'classic-times' },
       { title: 'Georgia', value: 'georgia' },
       { title: 'Palatino', value: 'palatino' },
     ], layout: 'radio' } }),

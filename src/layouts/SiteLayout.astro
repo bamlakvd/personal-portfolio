@@ -1,4 +1,5 @@
 ---
+import Sprint from '../components/Sprint.astro';
 import '@fontsource/source-sans-3/latin-400.css';
 import '@fontsource/source-sans-3/latin-700.css';
 import '@fontsource/courier-prime/latin-400.css';
@@ -58,13 +59,8 @@ const themeColor = '#0c171b';
         <slot />
         <footer class="site-footer">
           <span>© {new Date().getFullYear()} {profile.name}</span>
-                  <button class="jump" type="button" aria-label="Jump over the cactus" title="Jump over the cactus">
-        <svg class="trail" viewBox="0 0 150 54" fill="currentColor" aria-hidden="true" shape-rendering="crispEdges">
-          <path d="M1 46h148v1H1zM8 50h5v1H8zm44 1h7v1h-7zm55-2h4v1h-4z"/><path class="runner" d="M12 20l6 6h6v-4h5v-4h5V5h3V2h17v3h3v10H42v3h10v2H41v6h5v5h-2v-3h-4v6h-4v9h4v2h-7v-8h-6v3h-3v3h4v2h-7v-9l-9-9zM39 6v3h3V6z" fill-rule="evenodd"/>
-          <path class="cacti" d="M85 46V28h4v10h4v-5h3v8h-7v5h-4v-7h-6v-7h3v4h3zM130 46v-9h3v4h3v-3h2v5h-5v3z"/>
-        </svg>
-        </button>
-        <time class="dubai-clock" aria-label="Time in Dubai"></time>
+          <Sprint />
+          <time class="dubai-clock" aria-label="Time in Dubai"></time>
           {profile.cvUrl && <a href={profile.cvUrl.startsWith('https://cdn.sanity.io/') ? profile.cvUrl + '?dl=' : profile.cvUrl} download>Download CV ↓</a>}
           <a href="#main">Back to top ↑</a>
         </footer>
@@ -95,21 +91,6 @@ const themeColor = '#0c171b';
           } else link.removeAttribute('aria-current');
         });
       }
-      const jump = document.querySelector<HTMLButtonElement>('.jump')!;
-      jump.addEventListener('click', () => {
-        if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          jump.classList.toggle('paused');
-          return;
-        }
-        if (jump.getAnimations({subtree:true}).length) return;
-        jump.querySelector('.runner')!.animate([
-          {transform:'translateY(0)'}, {transform:'translateY(-25px)',offset:.42}, {transform:'translateY(0)'}
-        ], {duration:770,easing:'ease-in-out'});
-        jump.querySelector('.cacti')!.animate([
-          {transform:'translateX(0)'},{transform:'translateX(-158px)',offset:.75},
-          {transform:'translateX(85px)',offset:.751},{transform:'translateX(0)'}
-        ], 990);
-      });
       const clock = document.querySelector('.dubai-clock')!;
       const formatter = new Intl.DateTimeFormat('en-GB', {timeZone:'Asia/Dubai',hour:'2-digit',minute:'2-digit'});
       function tick() { clock.textContent = 'Dubai · ' + formatter.format(new Date()); }

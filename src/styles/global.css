@@ -115,9 +115,8 @@ dt { font-weight:bold }
 .contact-panel .section-kicker { margin-bottom:.35rem }
 .contact-social { display:inline-block; margin-right:1.3rem; font-size:1rem }
 .site-footer { margin-top:3rem; padding:1.4rem 0; color:var(--muted); font-size:1rem; gap:1rem }
-.jump { width:94px; color:var(--accent); margin-left:auto }
+.jump { width:94px; min-height:44px; color:var(--accent); margin-left:auto }
 .trail { display:block; overflow:visible }
-.paused .runner { fill:var(--ink) }
 .dubai-clock { font-size:.9rem; color:var(--muted) }
 /* Archive and individual project pages */
 .page-intro { padding:3.5rem 0 2.25rem }
@@ -128,8 +127,6 @@ dt { font-weight:bold }
 .project-category,.project-index { display:block; margin-bottom:.55rem }
 .project-image { position:relative; display:grid; place-items:center; background:var(--wash); aspect-ratio:16/9; border-radius:7px }
 .project-image img { position:absolute; width:100%; height:100%; object-fit:contain; inset:0 }
-.project-image svg { width:30%; max-width:80px; color:#483d2d }
-.project-image img+svg { display:none }
 .project-detail { max-width:850px; margin:auto }
 .detail-image { aspect-ratio:auto; padding:1.4rem }
 .detail-image img { height:auto; position:static; max-height:75vh; width:auto; max-width:100% }

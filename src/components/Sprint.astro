@@ -1,0 +1,39 @@
+<button class="jump" type="button" aria-label="Play Circuit Sprint" title="Play Circuit Sprint" aria-haspopup="dialog">
+  <svg class="trail" viewBox="0 0 110 38" fill="currentColor" aria-hidden="true" shape-rendering="crispEdges">
+    <path d="M2 32h106v1H2zM6 15l10 6v-6h5V9h5v5h6V8h5v7h5V9h13v10H43v6h-5v6h-6v-6H22v6h-6v-6L6 19zM49 12v3h3v-3z" fill-rule="evenodd"/>
+    <path d="M76 32l4-14 5 14zm10 0 3-9 4 9z"/>
+  </svg>
+</button>
+<dialog id="sprint" aria-labelledby="sprint-title">
+  <header>
+    <strong id="sprint-title">Circuit Sprint</strong>
+    <button type="button" id="exit-run" aria-label="Close game">✕</button>
+  </header>
+  <div class="scoreboard"><span id="run-status" role="status">Ready</span><span id="points"></span></div>
+  <canvas width="1440" height="480" aria-label="Jump over crystals and duck under drones"></canvas>
+  <div class="controls">
+    <button type="button" id="hop" autofocus>Start</button>
+    <button type="button" id="duck">Duck ↓</button>
+    <button type="button" id="pause-run">Pause</button>
+  </div>
+  <p>Tap or press Space / ↑ to jump. Hold ↓ to duck under drones. P pauses.</p>
+</dialog>
+<style>
+  #sprint { width:min(94vw,780px); max-width:none; padding:clamp(12px,3vw,24px); margin:auto; background:var(--paper,#f8fbfa); color:var(--ink); border:1px solid var(--line); border-radius:16px; overflow:auto }
+  #sprint::backdrop { background:#03191ed9 }
+  header,.scoreboard,.controls { display:flex; align-items:center; justify-content:space-between; gap:.45rem }
+  strong { font-size:1.35rem }
+  #sprint button { min-height:44px; min-width:44px; border-radius:8px; font:inherit; font-weight:bold; touch-action:none; user-select:none; -webkit-user-select:none }
+  .scoreboard { font: bold clamp(12px,2.3vw,16px) monospace; padding:.7rem 0 }
+  canvas { width:100%; display:block; border-radius:9px; touch-action:none }
+  .controls { margin-top:1rem }
+  .controls button { background:var(--wash); flex:1 }
+  #hop { background:var(--accent); color:var(--paper,#fff); flex:1.4 }
+  button:disabled { opacity:.5; cursor:default }
+  #duck[aria-pressed=true] { box-shadow:inset 0 0 0 2px var(--accent) }
+  p { font-size:.95rem; margin-top:.7rem }
+  @media(max-height:490px) { #sprint { width:min(94vw,165vh); padding:8px } p { display:none } #exit-run { position:absolute; right:6px; top:2px } header { display:contents } strong {display:none} .scoreboard { padding-right:48px } .controls { margin-top:5px } }
+</style>
+<script>
+  import '../scripts/sprint';
+</script>

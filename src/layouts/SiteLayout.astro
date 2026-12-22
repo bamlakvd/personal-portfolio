@@ -18,6 +18,7 @@ const currentPath = Astro.url.pathname;
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    {import.meta.env.PROD && !draftMode && <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https://cdn.sanity.io data:; object-src 'none'; base-uri 'none'; form-action 'self'" />}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={pageDescription} />
     {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
@@ -27,11 +28,7 @@ const currentPath = Astro.url.pathname;
     <meta property="og:description" content={pageDescription} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{pageTitle}</title>
-    <script is:inline>
-      let mode;
-      try { mode = localStorage.getItem('portfolio-mode'); } catch {}
-      document.documentElement.dataset.mode = mode || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    </script>
+    <script is:inline src="/theme.js"></script>
   </head>
   <body data-theme={theme} data-font={font}>
     <a class="skip-link" href="#main">Skip to content</a>

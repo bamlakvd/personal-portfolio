@@ -8,7 +8,8 @@ function safeHttpUrl(value?: string): string | undefined {
   const cleaned = stegaClean(value);
   try {
     const parsed = new URL(cleaned);
-    return parsed.protocol === 'http:' || parsed.protocol === 'https:' ? cleaned : undefined;
+    if (parsed.username || parsed.password) return undefined;
+    return ['http:', 'https:'].includes(parsed.protocol) ? parsed.href : undefined;
   } catch {
     return undefined;
   }
@@ -27,7 +28,7 @@ async function fetchContent<T>(query: string, perspectiveCookie?: string): Promi
     const { data } = await loadQuery<T>({ query, perspectiveCookie });
     return data;
   }
-  return sanityClient.fetch<T>(query);
+  return sanityClient.fetch<T>(query, {}, { perspective: 'published' });
 }
 
 export async function getPortfolioData(perspectiveCookie?: string) {

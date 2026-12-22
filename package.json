@@ -9,16 +9,28 @@
     "sanity:seed": "tsx scripts/seed-sanity.ts"
   },
   "dependencies": {
-    "@astrojs/netlify": "^6.6.5",
-    "@astrojs/react": "^4.4.2",
+    "@astrojs/netlify": "^8.3.0",
+    "@astrojs/react": "^7.1.11",
+    "@sanity/astro": "^4.1.2",
     "@sanity/client": "^8.18.0",
-    "@sanity/astro": "^4.1.0",
     "@sanity/preview-url-secret": "^4.1.5",
-    "astro": "^5.0.0",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "sanity": "^6.27.0",
-    "styled-components": "^6.1.19"
+    "@sanity/visual-editing-standalone": "^2.0.4",
+    "astro": "^7.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-is": "^19.3.1",
+    "sanity": "^7.1.0",
+    "styled-components": "^6.7.0"
+  },
+  "overrides": {
+    "@vercel/frameworks": {
+      "js-yaml": "3.15.3",
+      "smol-toml": "1.9.1"
+    },
+    "tar@<8.0.2": "8.1.12",
+    "glob": "14.0.9",
+    "minimatch@>=7 <11.0.8": "11.0.21",
+    "css-what@>=2 <8.1.0": "8.1.0"
   },
   "devDependencies": {
     "dotenv": "^16.4.7",

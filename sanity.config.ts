@@ -21,7 +21,7 @@ export default defineConfig({
     }),
     presentationTool({
       previewUrl: {
-        initial: previewBaseUrl,
+        initial: new URL('/preview/', previewBaseUrl).href,
         previewMode: { enable: '/api/draft-mode/enable', disable: '/api/draft-mode/disable' },
       },
       resolve: {

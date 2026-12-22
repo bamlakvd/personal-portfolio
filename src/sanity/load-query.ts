@@ -1,7 +1,7 @@
 import type { ClientPerspective, QueryParams } from '@sanity/client';
 import { sanityClient } from 'sanity:client';
 
-const token = import.meta.env.SANITY_API_READ_TOKEN;
+import { getSecret } from 'astro:env/server';
 
 function parsePerspective(raw?: string): ClientPerspective | undefined {
   if (!raw) return undefined;
@@ -30,6 +30,7 @@ export async function loadQuery<T>({
   params?: QueryParams;
   perspectiveCookie?: string;
 }): Promise<{ data: T; perspective: ClientPerspective }> {
+  const token = getSecret('SANITY_API_READ_TOKEN');
   const draftMode = Boolean(perspectiveCookie);
   if (draftMode && !token) {
     throw new Error('SANITY_API_READ_TOKEN is required for draft preview.');

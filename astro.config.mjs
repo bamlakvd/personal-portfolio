@@ -3,12 +3,13 @@ import netlify from '@astrojs/netlify';
 import react from '@astrojs/react';
 import sanity from '@sanity/astro';
 
-const previewBaseUrl = process.env.SANITY_STUDIO_PREVIEW_URL || process.env.DEPLOY_PRIME_URL || process.env.URL || 'http://localhost:4321';
+const previewBaseUrl = process.env.SANITY_STUDIO_PREVIEW_URL || process.env.URL || process.env.DEPLOY_PRIME_URL || 'http://localhost:4321';
 const studioUrl = new URL('/admin', previewBaseUrl).toString();
 
 export default defineConfig({
   output: 'static',
   vite: {
+    build: { assetsInlineLimit: 0 },
     define: {
       'import.meta.env.PUBLIC_STUDIO_PREVIEW_URL': JSON.stringify(previewBaseUrl),
     },

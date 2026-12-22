@@ -1,4 +1,4 @@
-# Beamlak Tesfaye — Portfolio
+# Beamlak Tesfaye _ Portfolio
 
 Astro serves the public portfolio from Netlify. Sanity Studio is mounted at `/admin`; Sanity login and project membership control editing. Public pages are built as static files. Only the draft-preview routes use Netlify's server runtime.
 

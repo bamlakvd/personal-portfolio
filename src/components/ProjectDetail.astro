@@ -1,0 +1,44 @@
+---
+import ProjectImage from './ProjectImage.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+const { project, profile, settings, draftMode = false } = Astro.props;
+---
+<SiteLayout profile={profile} settings={settings} draftMode={draftMode} title={`${project.seoTitle || project.title} — ${profile.name}`} description={project.seoDescription || project.summary}>
+  <article class="project-detail">
+    <header class="page-intro">
+      <p class="eyebrow">Project {project.index} · {project.category}</p>
+      <h1>{project.name}</h1>
+      <p class="project-subtitle">{project.title}</p>
+      <p>{project.summary}</p>
+    </header>
+    <ProjectImage project={project} detail />
+    <div class="detail-meta">
+      <p><span class="meta-label">Year</span><br />{project.year}</p>
+      <p><span class="meta-label">Built with</span><br />{project.technologies.join(' · ')}</p>
+    </div>
+    {[
+      ['Motivation', project.motivation],
+      ['How it works', project.architecture],
+      ['My contribution', project.details],
+      ['Challenges and solutions', project.challenges],
+      ['Results and evaluation', project.results],
+      ['Lessons learned', project.lessons],
+    ].map(([heading, value]) => value?.length > 0 && (
+      <section class="study">
+        <h2>{heading}</h2>
+        {Array.isArray(value) ? <ul>{value.map(detail => <li>{detail}</li>)}</ul> : <p>{value}</p>}
+      </section>
+    ))}
+    {(project.liveUrl || project.repositoryUrl || project.demo || project.publication) && <nav class="project-links" aria-label="Project links">
+      {project.demo && <a href={project.demo} target="_blank" rel="noopener noreferrer">Watch demo ↗</a>}
+      {project.publication && <a href={project.publication} target="_blank" rel="noopener noreferrer">Read publication ↗</a>}
+      {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">Visit project ↗</a>}
+      {project.repositoryUrl && <a href={project.repositoryUrl} target="_blank" rel="noopener noreferrer">View source ↗</a>}
+    </nav>}
+    {project.gallery?.length > 0 && <div class="project-gallery" aria-label="Project images">
+      {project.gallery.map((image) => <img src={image.url} alt={image.alt || ''} loading="lazy" />)}
+    </div>}
+    <a class="back-link" href={draftMode ? '/preview/projects/' : '/projects/'}>← Back to all projects</a>
+  </article>
+</SiteLayout>

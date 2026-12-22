@@ -1,0 +1,7 @@
+---
+import PortfolioHome from '../components/PortfolioHome.astro';
+import { getPortfolioData } from '../lib/sanity-content';
+
+const portfolio = await getPortfolioData();
+---
+<PortfolioHome {...portfolio} />

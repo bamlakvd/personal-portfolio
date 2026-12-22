@@ -1,0 +1,12 @@
+---
+import ProjectDetail from '../../../components/ProjectDetail.astro';
+import { getPortfolioData } from '../../../lib/sanity-content';
+import { getDraftModeProps } from '../../../sanity/draft-mode';
+
+export const prerender = false;
+const { perspectiveCookie } = getDraftModeProps(Astro.cookies);
+const portfolio = await getPortfolioData(perspectiveCookie);
+const project = portfolio.projects.find((item) => item.slug === Astro.params.slug);
+if (!project) return new Response('Project not found.', { status: 404 });
+---
+<ProjectDetail {...portfolio} project={project} draftMode={Boolean(perspectiveCookie)} />

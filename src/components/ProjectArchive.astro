@@ -1,0 +1,30 @@
+---
+import ProjectImage from './ProjectImage.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+const { projects, profile, settings, draftMode = false } = Astro.props;
+const projectBase = draftMode ? '/preview/projects' : '/projects';
+---
+<SiteLayout profile={profile} settings={settings} draftMode={draftMode} title={`Projects — ${profile.name}`} description={`Selected projects by ${profile.name}.`}>
+  <header class="page-intro">
+    <p class="eyebrow">A working archive</p>
+    <h1>Projects</h1>
+    <p>Experiments and applications built while learning across software, data, and hardware.</p>
+  </header>
+  <section class="project-list" aria-label="Project archive">
+    {projects.map((project) => (
+      <article class="archive-entry">
+        <div><span class="project-index">{project.index}</span><ProjectImage project={project} /></div>
+        <div>
+          <p class="project-category">{project.category} · {project.year}</p>
+          <h2><a href={`${projectBase}/${project.slug}/`}>{project.name}</a></h2>
+          <p class="archive-title">{project.title}</p>
+          <p>{project.summary}</p>
+          <ul class="tag-list">{project.technologies.map((technology) => <li>{technology}</li>)}</ul>
+        </div>
+        <a href={`${projectBase}/${project.slug}/`}>Read project →</a>
+      </article>
+    ))}
+  </section>
+  <a class="back-link" href={draftMode ? '/preview/' : '/'}>← Return home</a>
+</SiteLayout>

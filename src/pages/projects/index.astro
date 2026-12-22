@@ -1,0 +1,7 @@
+---
+import ProjectArchive from '../../components/ProjectArchive.astro';
+import { getPortfolioData } from '../../lib/sanity-content';
+
+const portfolio = await getPortfolioData();
+---
+<ProjectArchive {...portfolio} />

@@ -1,0 +1,24 @@
+---
+const { project, detail = false } = Astro.props;
+const url = project.coverImage;
+const src = url?.startsWith('https://cdn.sanity.io/') ? url + '?auto=format&w=' + (detail ? 1600 : 800) + '&fit=max' : url;
+const point = project.coverHotspot;
+---
+<div class:list={['project-image', { 'detail-image': detail }]}>
+  {src && <img src={src} alt={project.coverAlt || ''} loading={detail ? 'eager' : 'lazy'}
+    style={point ? { objectPosition: (point.x * 100) + '% ' + (point.y * 100) + '%' } : undefined} />}
+  <svg aria-hidden="true" viewBox="0 0 84 68" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+    <path fill="#d39c46" d="M6 57V12h25l5 6h36v39Z"/>
+    <path fill="#fffbed" d="m13 43 3-33 46 4 6 7-2 25Z"/>
+    <path fill="#f9f1da" d="M11 23 62 18l7 6 2 21-58 2Z"/>
+    <path fill="#f2ce7d" d="m6 57 7-29h65l-7 29Z"/>
+    <path d="M15 32h60M9 54h62" stroke="#fff2c6"/>
+    <path d="m36 39-4 4 4 3m10-7 4 4-4 3m-4-9-3 11"/>
+  </svg>
+</div>
+<script>
+  document.querySelectorAll<HTMLImageElement>('.project-image img').forEach(image => {
+    if (image.complete && !image.naturalWidth) image.remove();
+    else image.addEventListener('error', () => image.remove(), {once: true});
+  });
+</script>

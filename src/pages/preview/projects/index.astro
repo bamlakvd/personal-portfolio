@@ -1,0 +1,10 @@
+---
+import ProjectArchive from '../../../components/ProjectArchive.astro';
+import { getPortfolioData } from '../../../lib/sanity-content';
+import { getDraftModeProps } from '../../../sanity/draft-mode';
+
+export const prerender = false;
+const { perspectiveCookie } = getDraftModeProps(Astro.cookies);
+const portfolio = await getPortfolioData(perspectiveCookie);
+---
+<ProjectArchive {...portfolio} draftMode={Boolean(perspectiveCookie)} />

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 280" fill="none" stroke="#213e68" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+<pattern id="ink" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5 5 0" stroke-width=".8"/></pattern>
+<path id="pins" d="M-20-29v-7m5 7v-7m5 7v-7m5 7v-7m5 7v-7m5 7v-7m5 7v-7m5 7v-7m5 7v-7"/>
+<circle id="via" r="3.4"/>
+</defs>
+<g transform="translate(328 145) rotate(-2)">
+<path d="M-140-20h53l20 20h31m-120 22h69l17-17h34m-90 51h47l38-38h5m-113-78h63l10 10h25l25 25h9M-16-36v-35l-18-18h-38m66 53v-56m16 56v-16l26-26v-21m-16 63v-7l30-30h28M36-20h14l14-14h28M36-5h53M36 10h31l15 15M36 20h14l30 30M16 36v29l14 14h24m-53-43v57m-14-57v15l-30 30h-53"/>
+<use href="#via" x="-6" y="-96"/><use href="#via" x="36" y="-103"/><use href="#via" x="81" y="-73"/><use href="#via" x="95" y="-34"/><use href="#via" x="92" y="-5"/><use href="#via" x="85" y="28"/><use href="#via" x="83" y="53"/><use href="#via" x="57" y="79"/>
+<path d="M-10 94h22m-18 5H8m-10 5h6M-28-28l57-1-1 57-57 1z"/><path d="M-21-21h42v42h-42z" fill="url(#ink)"/>
+<use href="#pins"/><use href="#pins" transform="rotate(90)"/><use href="#pins" transform="rotate(180)"/><use href="#pins" transform="rotate(270)"/>
+</g><path stroke-width="2.6" d="m19 22 19 15M7 45l22 6m12-42 8 21"/></svg>

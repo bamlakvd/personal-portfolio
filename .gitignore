@@ -1,0 +1,11 @@
+node_modules/
+dist/
+public/Images/beamlak.png
+public/Images/myPhoto.jpg
+.astro/
+.env
+.env.*
+!.env.example
+
+# Local Netlify folder
+.netlify

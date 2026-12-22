@@ -1,0 +1,15 @@
+---
+import ProjectDetail from '../../components/ProjectDetail.astro';
+import { getPortfolioData } from '../../lib/sanity-content';
+
+export async function getStaticPaths() {
+  const portfolio = await getPortfolioData();
+  return portfolio.projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project, profile: portfolio.profile, settings: portfolio.settings },
+  }));
+}
+
+const { project, profile, settings } = Astro.props;
+---
+<ProjectDetail project={project} profile={profile} settings={settings} />

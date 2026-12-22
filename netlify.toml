@@ -22,3 +22,22 @@
   for = "/preview/*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
+
+# Keep preview traffic on its original path. Netlify enforces these before Astro.
+[[redirects]]
+  from = "/api/draft-mode/*"
+  to = "/api/draft-mode/:splat"
+  status = 200
+  [redirects.rate_limit]
+    window_limit = 10
+    window_size = 60
+    aggregate_by = ["ip", "domain"]
+
+[[redirects]]
+  from = "/preview/*"
+  to = "/preview/:splat"
+  status = 200
+  [redirects.rate_limit]
+    window_limit = 60
+    window_size = 60
+    aggregate_by = ["ip", "domain"]

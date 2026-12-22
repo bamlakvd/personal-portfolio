@@ -4,15 +4,6 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 
 const { profile, settings, projects, skills, experience, achievements, draftMode = false } = Astro.props;
 const featuredProjects = projects.filter((project) => project.featured);
-const tabs = [
-  ['projects', 'Projects'],
-  ...(profile.publications?.length ? [['publications', 'Research']] : []),
-  ['experience', 'Experience'],
-  ['about', 'About'],
-  ['achievements', 'Awards'],
-  ...(profile.journal?.length ? [['journal', 'Journal']] : []),
-  ...(profile.photography?.length ? [['photography', 'Photography']] : []),
-];
 ---
 <SiteLayout profile={profile} settings={settings} draftMode={draftMode}>
   <section class:list={['hero', { 'without-photo': !profile.photo }]} id="top" aria-labelledby="hero-title">
@@ -33,15 +24,11 @@ const tabs = [
     </div>}
   </section>
 
-  <div class="work">
-    <div class="tab-bar">
-      <nav aria-label="Portfolio sections" class="tabs" hidden>
-        {tabs.map(([id,label]) => <a href={'#' + id} id={'tab-' + id}>{label}</a>)}
-      </nav>
+  <section class="section" id="projects" aria-labelledby="featured-title">
+    <div class="projects-heading">
+      <h2 id="featured-title">Selected projects</h2>
       <a class="archive-link" href={draftMode ? '/preview/projects/' : '/projects/'}>All projects →</a>
     </div>
-  <section class="section" id="projects" aria-labelledby="featured-title">
-    <h2 id="featured-title">Selected projects</h2>
     <div class="project-grid">
       {featuredProjects.map((project) => (
         <article class="project-card">
@@ -150,7 +137,6 @@ const tabs = [
       </div>
     </section>
   )}
-  </div>
   <section class="section" id="contact" aria-labelledby="contact-title">
     <div class="contact-panel">
       <div><p class="section-kicker">Get in touch</p><h2 id="contact-title">Let’s connect.</h2></div>
@@ -160,6 +146,3 @@ const tabs = [
     {profile.github && <p class="contact-social"><a href={profile.github} target="_blank" rel="noopener noreferrer">Find me on GitHub ↗</a></p>}
   </section>
 </SiteLayout>
-<script>
-  import "../scripts/portfolio-tabs";
-</script>

@@ -47,6 +47,10 @@ const themeColor = '#0c171b';
           <a href={base + '#projects'}>Projects</a>
           <a href={base + '#about'}>About</a>
           <a href={base + '#experience'}>Experience</a>
+          {profile.publications?.length > 0 && <a href={base + '#publications'}>Publications</a>}
+          <a href={base + '#achievements'}>Awards</a>
+          {profile.journal?.length > 0 && <a href={base + '#journal'}>Journal</a>}
+          {profile.photography?.length > 0 && <a href={base + '#photography'}>Photography</a>}
           <a href={base + '#contact'}>Contact</a>
         </nav>
         <div class="modes" role="group" aria-label="Color mode">
@@ -95,7 +99,6 @@ const themeColor = '#0c171b';
       tick();
       setInterval(tick, 15000);
       markSection();
-      addEventListener('portfoliochange', markSection);
       addEventListener('hashchange', markSection);
     </script>
   </body>

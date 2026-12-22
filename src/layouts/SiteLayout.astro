@@ -1,5 +1,4 @@
 ---
-import Sprint from '../components/Sprint.astro';
 import '@fontsource/source-sans-3/latin-400.css';
 import '@fontsource/source-sans-3/latin-700.css';
 import '@fontsource/courier-prime/latin-400.css';
@@ -59,7 +58,6 @@ const themeColor = '#0c171b';
         <slot />
         <footer class="site-footer">
           <span>© {new Date().getFullYear()} {profile.name}</span>
-          <Sprint />
           <time class="dubai-clock" aria-label="Time in Dubai"></time>
           {profile.cvUrl && <a href={profile.cvUrl.startsWith('https://cdn.sanity.io/') ? profile.cvUrl + '?dl=' : profile.cvUrl} download>Download CV ↓</a>}
           <a href="#main">Back to top ↑</a>

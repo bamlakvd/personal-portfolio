@@ -27,7 +27,7 @@ const { project, profile, settings, draftMode = false } = Astro.props;
     ].map(([heading, value]) => value?.length > 0 && (
       <section class="study">
         <h2>{heading}</h2>
-        {Array.isArray(value) ? <ul>{value.map(detail => <li>{detail}</li>)}</ul> : <p>{value}</p>}
+        {Array.isArray(value) ? <ul>{value.map(detail => <li>{detail}</li>)}</ul> : value.split(/\r?\n\s*\r?\n/).map(paragraph => <p>{paragraph}</p>)}
       </section>
     ))}
     {(project.liveUrl || project.repositoryUrl || project.demo || project.publication) && <nav class="project-links" aria-label="Project links">

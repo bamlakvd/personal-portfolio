@@ -128,6 +128,9 @@ dt { font-weight:bold }
 .project-category,.project-index { display:block; margin-bottom:.55rem }
 .project-image { position:relative; display:grid; place-items:center; background:var(--wash); aspect-ratio:16/9; border-radius:7px }
 .project-image img { position:absolute; width:100%; height:100%; object-fit:contain; inset:0 }
+.project-gallery a { min-width:0; cursor:zoom-in }
+.project-gallery a:first-child { grid-column:1/-1 }
+.project-gallery img { margin-inline:auto; border:1px solid var(--line) }
 .project-detail { max-width:850px; margin:auto }
 .detail-image { aspect-ratio:auto; padding:1.4rem }
 .detail-image img { height:auto; position:static; max-height:75vh; width:auto; max-width:100% }

@@ -4,7 +4,6 @@ import ProjectBanner from './ProjectBanner.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
 
 const { profile, settings, projects, skills, experience, achievements, draftMode = false } = Astro.props;
-const moreProjects = projects.filter((project) => !project.featured);
 const featuredProjects = projects.filter((project) => project.featured);
 ---
 <SiteLayout profile={profile} settings={settings} draftMode={draftMode}>
@@ -28,7 +27,7 @@ const featuredProjects = projects.filter((project) => project.featured);
 
   <section class="section" id="projects" aria-labelledby="featured-title">
     <div class="projects-heading">
-      <h2 id="featured-title">Selected projects</h2>
+      <h2 id="featured-title">{featuredProjects.length ? 'Selected projects' : 'Projects'}</h2>
       <a class="archive-link" href={draftMode ? '/preview/projects/' : '/projects/'}>All projects →</a>
     </div>
     <div class="project-grid">
@@ -43,11 +42,6 @@ const featuredProjects = projects.filter((project) => project.featured);
         </article>
       ))}
     </div>
-    {moreProjects.map(project => (
-      <a class="more-project" href={`${draftMode ? "/preview/projects" : "/projects"}/${project.slug}/`}>
-        <strong>{project.name}</strong> <span>{project.title}</span><span aria-hidden="true">↗</span>
-      </a>
-    ))}
   </section>
 
   <section class="section" id="about" aria-labelledby="about-title">

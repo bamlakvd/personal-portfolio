@@ -87,9 +87,6 @@ html:not([data-mode=dark]) [data-art=heart] { --tint:#dbf3ea; color:#007962 }
 html:not([data-mode=dark]) [data-art=chat] { --tint:#eceafd; color:#6254ae }
 html:not([data-mode=dark]) [data-art=weather] { --tint:#e2efff; color:#246ba5 }
 html:not([data-mode=dark]) [data-art=food] { --tint:#e8f2d8; color:#516c2c }
-.more-project { display:flex; align-items:baseline; gap:.35rem 1rem; flex-wrap:wrap; margin-top:1.2rem; padding:1rem 0; border-bottom:1px solid var(--line) }
-.more-project strong { font:700 1.2rem var(--display); color:var(--accent) }
-.more-project span:last-child { margin-left:auto }
 .training { grid-column:1/-1 }
 .training .skill-list { display:grid }
 .training .skill-list li { padding:0; background:none }

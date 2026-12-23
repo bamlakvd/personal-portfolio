@@ -104,7 +104,7 @@ export const project = defineType({
     defineField({ name: 'publication', type: 'url', title: 'Related publication URL', validation: r => r.uri({ scheme: ['https'] }) }),
     defineField({ name: 'details', type: 'array', title: 'Project details', of: [{ type: 'object', name: 'projectDetail', fields: [defineField({ name: 'text', type: 'text', title: 'Detail', rows: 3, validation: (rule) => rule.required() })] }] }),
     defineField({ name: 'technologies', type: 'array', title: 'Technologies', of: [{ type: 'string' }] }),
-    defineField({ name: 'featured', type: 'boolean', title: 'Feature on homepage', initialValue: false }),
+    defineField({ name: 'featured', type: 'boolean', title: 'Feature on homepage', description: 'Turn off to hide this project from the homepage. Published projects stay in All projects and keep their direct links.', initialValue: false }),
     defineField({ name: 'useCoverOnCard', type: 'boolean', title: 'Use cover on homepage instead of illustration', initialValue: false, description: 'The archive and project page always show the cover. Projects without an illustration use the cover automatically.' }),
     defineField({ name: 'coverImage', title: 'Cover image', description: 'Upload a photo or screenshot for this project. Set the hotspot to keep the important part visible in thumbnails. Leave empty for a folder icon.', ...photoField }),
     defineField({ name: 'gallery', title: 'Additional images', type: 'array', of: [{ ...photoField }] }),

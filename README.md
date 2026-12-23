@@ -24,7 +24,7 @@ The seed command creates only missing documents, and does not overwrite existing
 
 Open Profile and sections to manage the intro, profile photo, public links, publications, journal and photography. Journal entries sort by date. Drag photographs to change their order. Empty collections stay hidden. The CV field overrides the public PDF in public/Beamlak_Tesfaye_CV.pdf.
 
-Use Projects to add a cover image and optional details about motivation, architecture, challenges, evaluation and lessons. Use the gallery for screenshots and the demo link for video.
+In Sanity Studio, open a project, upload a cover image and add alternative text. Turn on **Use cover on homepage instead of illustration** and publish. The homepage shows featured projects as cards. The archive and detail page use the uploaded cover regardless of this switch. Use the gallery for screenshots and the demo link for video.
 
 ## Draft preview and publishing
 
@@ -32,7 +32,7 @@ Use Projects to add a cover image and optional details about motivation, archite
 - The Studio Presentation tool opens `/preview/` and `/preview/projects/<slug>/`. Its signed preview handshake enables a secure, server-rendered draft view. Invalid preview links are rejected.
 - Add the deployed site's origin as a Sanity CORS origin with credentials enabled. Use HTTPS in production.
 - Create a Netlify Build Hook, then configure a Sanity webhook for published changes to `siteProfile`, `siteSettings`, and `project` documents to call that hook. Keep the hook URL in Sanity's webhook settings; do not commit it.
-- Publishing triggers a Netlify rebuild so public static pages reflect published content. Drafts remain private to authorized Sanity users and the signed preview flow.
+- The public pages are static. Publishing in Sanity updates them only after a successful Netlify production build. If a cover still shows its old illustration, compare the publish time with the latest production deploy. If no build started, check the webhook delivery or trigger one production build in Netlify after finishing your edits. Drafts remain private to authorized Sanity users and the signed preview flow.
 
 ## Netlify deployment
 
